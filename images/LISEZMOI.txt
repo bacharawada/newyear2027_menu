@@ -1,0 +1,1 @@
+Déposer ici les images des plats, nommées comme leur id dans src/menu.js (ex. foie-gras.png). Format carré.
