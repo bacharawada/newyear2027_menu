@@ -195,7 +195,7 @@ Les traits ont tous l'épaisseur `--trait` (1px, 2px à partir de 1000px de haut
 ## Components
 
 ### Écrin
-Un serti clos vu de face : un anneau d'or (`--trait`, `--or`), un intervalle vert forêt (padding de 3.4 %), puis le disque. Le disque est la photo de la bouchée, recadrée en cercle (`object-fit: cover`).
+Un serti clos vu de face : un anneau d'or (`--trait`, `--or`), un intervalle vert forêt (padding de 3.4 %), puis le disque. Le disque est la photo de la bouchée, recadrée en cercle (`object-fit: cover`). `scripts/images.mjs` cadre chaque photo au ras de son assiette : le bord de l'assiette est le bord du disque, la nappe ne paraît pas, et toutes les assiettes ont la même taille.
 
 ### Écrin vide
 Une pièce sans photo reste présentable. Le disque est noir, avec un liseré intérieur en or sourd placé à 7.5 % du bord. Il ne porte ni chiffre, ni initiale, ni pictogramme.

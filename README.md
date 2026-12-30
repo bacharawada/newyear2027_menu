@@ -1,7 +1,7 @@
 # Menu du réveillon 2027
 
 - **Contenu** : tout est dans `src/menu.js`.
-- **Images** : déposer dans `images/` un fichier nommé comme l'`id` du plat (`foie-gras.png`). Recadrage et compression automatiques au lancement.
+- **Images** : déposer dans `images/` un fichier nommé comme l'`id` du plat (`foie-gras.png`). Au lancement, `scripts/images.mjs` repère l'assiette de chaque photo, recadre dessus (centrée, plein cadre, même taille pour toutes) et compresse. Si une assiette n'est pas trouvée, le script le signale et garde la photo telle quelle.
 - **Prompts** : `PROMPTS.md`.
 
 ## Voir le site en local
