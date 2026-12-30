@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T23:40:00+01:00",
+  "title": "Design System: Menu du réveillon 2027",
+  "extensions": {
+    "colorMeta": {
+      "foret": {
+        "role": "primary",
+        "displayName": "Vert forêt",
+        "canonical": "#0c3324",
+        "tonalRamp": ["#0c3324", "#17503a", "#266d51", "#3d8a6a", "#62a587", "#8fbfa8", "#bdd8ca", "#e6f1eb"]
+      },
+      "noir": {
+        "role": "secondary",
+        "displayName": "Noir",
+        "canonical": "#000",
+        "tonalRamp": ["#000000", "#1c1c1c", "#383838", "#595959", "#7d7d7d", "#a3a3a3", "#cacaca", "#f0f0f0"]
+      },
+      "or": {
+        "role": "tertiary",
+        "displayName": "Or",
+        "canonical": "#cfa64a",
+        "tonalRamp": ["#3a2c0c", "#5e4816", "#8a6d2c", "#b08a38", "#cfa64a", "#dfbe70", "#ecd394", "#f8eccb"]
+      },
+      "or-clair": {
+        "role": "tertiary",
+        "displayName": "Or clair",
+        "canonical": "#ecd394",
+        "tonalRamp": ["#3d3210", "#65531f", "#8f7735", "#b89c52", "#d6ba72", "#ecd394", "#f3e2b6", "#faf2dc"]
+      },
+      "or-sourd": {
+        "role": "tertiary",
+        "displayName": "Or sourd",
+        "canonical": "#8a6d2c",
+        "tonalRamp": ["#33270c", "#4f3d15", "#6c5520", "#8a6d2c", "#a98a48", "#c4aa74", "#dccaa6", "#f1e9d6"]
+      },
+      "ivoire": {
+        "role": "neutral",
+        "displayName": "Ivoire",
+        "canonical": "#f4f0e2",
+        "tonalRamp": ["#2b2a22", "#4b493d", "#6f6c5b", "#93907b", "#b5b29c", "#d3d0bb", "#e8e4d2", "#f4f0e2"]
+      },
+      "ivoire-doux": {
+        "role": "neutral",
+        "displayName": "Ivoire doux",
+        "canonical": "#c9cdb9",
+        "tonalRamp": ["#272a20", "#43483a", "#636a56", "#868d76", "#a8ae98", "#c9cdb9", "#dfe2d4", "#f1f3ea"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Millésime en contour",
+        "purpose": "Le millésime coupé en « 20 » et « 27 », tracé en contour or sourd (-webkit-text-stroke à l'épaisseur --trait, corps optique 16). Scène large : min(50svh, 27vw), interligne 1."
+      },
+      "display-plein": {
+        "displayName": "Millésime plein",
+        "purpose": "Le millésime en or plein, dans la section de minuit seulement."
+      },
+      "headline": {
+        "displayName": "Vœu",
+        "purpose": "Bodoni italique. Le vœu de la section de minuit."
+      },
+      "title": {
+        "displayName": "Nom de pièce",
+        "purpose": "Bodoni italique, text-wrap balance. Scène large : max(2rem, min(6.6svh, 4.2vw)), interligne 1.08."
+      },
+      "body": {
+        "displayName": "Composition",
+        "purpose": "Bodoni romain, ivoire doux. Scène large : max(1rem, min(2.9svh, 2vw)), interligne 1.4, 44ch au plus."
+      },
+      "label": {
+        "displayName": "Capitales gravées",
+        "purpose": "Julius Sans One en capitales, pour les libellés courts seulement. Scène large : --petit vaut max(0.75rem, min(1.9svh, 1.25vw))."
+      },
+      "compte": {
+        "displayName": "Compte",
+        "purpose": "Rang de la pièce tenue sur le total, chiffres alignés et tabulaires, scène large seulement."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "trait-etat", "value": "width 0.45s cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Le trait d'un libellé s'allonge de 1.5rem à 3.375rem quand il passe en cours." },
+      { "name": "graver", "value": "0.55s cubic-bezier(0.16, 1, 0.3, 1) both; from { opacity: 0; translate: 0 0.9svh }", "purpose": "Entrée du cartel à chaque changement de pièce tenue." },
+      { "name": "tenir", "value": "linear both, animation-timeline: view(); scale 0.8 à 0 % et 100 %, 1 entre 42 % et 58 %", "purpose": "Fil vertical : l'écrin prend sa taille en traversant le milieu de l'écran. Seulement si animation-timeline est pris en charge et sans préférence de mouvement réduit." },
+      { "name": "glissade", "value": "durée bornée entre 700ms et 2400ms (520 + 260 par pièce parcourue), courbe 1 - (1 - x)^4", "purpose": "Scène large : défilement programmé vers une pièce (clic, famille, clavier, mode écran)." },
+      { "name": "pose", "value": "160ms après l'arrêt du défilement", "purpose": "Scène large : la pièce la plus proche dans le sens du geste vient se poser au centre." },
+      { "name": "tenue-ecran", "value": "7000ms", "purpose": "Mode écran : durée pendant laquelle chaque pièce reste tenue avant que le fil avance." },
+      { "name": "fil", "value": "translate: calc(var(--pas-x) * (-0.5 - var(--p))) 0", "purpose": "Scène large : la position du fil suit --p, calculée à partir du défilement vertical (52svh par pièce)." }
+    ],
+    "breakpoints": [
+      { "name": "scene-large", "value": "(min-width: 60rem) and (min-aspect-ratio: 4/3)" },
+      { "name": "fil-vertical", "value": "not ((min-width: 60rem) and (min-aspect-ratio: 4/3))" },
+      { "name": "tres-grand-ecran", "value": "(min-width: 60rem) and (min-aspect-ratio: 4/3) and (min-height: 1300px)" }
+    ],
+    "layout": [
+      { "name": "--tete", "value": "11svh", "purpose": "Hauteur de l'en-tête de la scène large." },
+      { "name": "--bande", "value": "32svh", "purpose": "Hauteur de la bande noire basse." },
+      { "name": "--diam", "value": "min(41svh, 30vw)", "purpose": "Diamètre de l'écrin tenu." },
+      { "name": "--pas-x", "value": "calc(var(--diam) * 0.92)", "purpose": "Écart entre deux pièces sur le fil couché." },
+      { "name": "--pas", "value": "52svh", "purpose": "Défilement vertical qui vaut une pièce." },
+      { "name": "--cote", "value": "calc(var(--petit) * 19 + 4.25rem + var(--marge))", "purpose": "Largeur des colonnes latérales de la bande." },
+      { "name": "--marge (scène large)", "value": "max(1.5rem, 4.4svh)", "purpose": "Marge de la scène large." },
+      { "name": "--trait (très grand écran)", "value": "2px", "purpose": "Épaisseur des traits au-delà de 1300px de haut." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Écrin vide sur le fil",
+      "kind": "custom",
+      "refersTo": "ecrin-vide",
+      "description": "Une pièce sans photo : anneau d'or, intervalle vert, disque noir à liseré intérieur or sourd, posée sur le fil.",
+      "html": "<div class=\"ds-fil\"><div class=\"ds-ecrin\"><span class=\"ds-vide\"></span></div></div>",
+      "css": ".ds-fil { position: relative; display: grid; place-items: center; padding: 2rem; background: #0c3324; } .ds-fil::before { content: ''; position: absolute; inset-inline: 0; top: 50%; border-top: 1px solid #cfa64a; } .ds-ecrin { position: relative; box-sizing: border-box; width: 12rem; aspect-ratio: 1; padding: 3.4%; border: 1px solid #cfa64a; border-radius: 50%; background: #0c3324; } .ds-vide { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; background: #000; } .ds-vide::after { content: ''; position: absolute; inset: 7.5%; border: 1px solid #8a6d2c; border-radius: 50%; }"
+    },
+    {
+      "name": "Pièce tenue et voisine",
+      "kind": "custom",
+      "refersTo": "ecrin",
+      "description": "La pièce tenue se distingue par sa taille seule : la voisine est plus petite, jamais voilée.",
+      "html": "<div class=\"ds-rang\"><div class=\"ds-ecrin2 ds-tenue\"><span class=\"ds-vide2\"></span></div><div class=\"ds-ecrin2 ds-voisine\"><span class=\"ds-vide2\"></span></div></div>",
+      "css": ".ds-rang { position: relative; display: flex; align-items: center; justify-content: center; gap: 3rem; padding: 2rem; background: #0c3324; } .ds-rang::before { content: ''; position: absolute; inset-inline: 0; top: 50%; border-top: 1px solid #cfa64a; } .ds-ecrin2 { position: relative; box-sizing: border-box; flex: none; aspect-ratio: 1; padding: 3.4%; border: 1px solid #cfa64a; border-radius: 50%; background: #0c3324; } .ds-tenue { width: 12rem; } .ds-voisine { width: 4.56rem; } .ds-vide2 { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; background: #000; } .ds-vide2::after { content: ''; position: absolute; inset: 7.5%; border: 1px solid #8a6d2c; border-radius: 50%; }"
+    },
+    {
+      "name": "Famille au repos",
+      "kind": "nav",
+      "refersTo": "etiquette-famille",
+      "description": "Lien de famille sur la scène large, au repos : trait court pointillé en or sourd, plein au survol.",
+      "html": "<a class=\"ds-famille\" href=\"#\">Les plats en miniature</a>",
+      "css": ".ds-famille { display: inline-flex; align-items: center; gap: 0.875rem; padding: 0.5rem 1.5rem; background: #000; color: #ecd394; text-decoration: none; white-space: nowrap; font: 400 0.8125rem/1.4 'Julius Sans One', 'Gill Sans', sans-serif; letter-spacing: 0.22em; text-transform: uppercase; } .ds-famille::before { content: ''; width: 1.5rem; border-top: 1px dashed #8a6d2c; transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1); } .ds-famille:hover::before { border-top-style: solid; } .ds-famille:active::before { border-top-style: solid; } .ds-famille:focus-visible { outline: 1px solid #ecd394; outline-offset: 6px; }"
+    },
+    {
+      "name": "Famille en cours",
+      "kind": "nav",
+      "refersTo": "etiquette-famille",
+      "description": "Lien de la famille de la pièce tenue : trait long et plein en or. Le texte ne change pas.",
+      "html": "<a class=\"ds-famille-cours\" href=\"#\" aria-current=\"true\">Les amuse-bouches</a>",
+      "css": ".ds-famille-cours { display: inline-flex; align-items: center; gap: 0.875rem; padding: 0.5rem 1.5rem; background: #000; color: #ecd394; text-decoration: none; white-space: nowrap; font: 400 0.8125rem/1.4 'Julius Sans One', 'Gill Sans', sans-serif; letter-spacing: 0.22em; text-transform: uppercase; } .ds-famille-cours::before { content: ''; width: 3.375rem; border-top: 1px solid #cfa64a; } .ds-famille-cours:hover::before, .ds-famille-cours:active::before { border-top-style: solid; } .ds-famille-cours:focus-visible { outline: 1px solid #ecd394; outline-offset: 6px; }"
+    },
+    {
+      "name": "Défilement automatique",
+      "kind": "button",
+      "refersTo": "bouton-ecran",
+      "description": "Bouton bascule du mode écran, scène large seulement. Même trait d'état que les familles.",
+      "html": "<button type=\"button\" class=\"ds-ecran\" aria-pressed=\"false\">Défilement automatique</button>",
+      "css": ".ds-ecran { display: inline-flex; align-items: center; gap: 0.875rem; padding: 0.5rem 0; background: none; border: 0; cursor: pointer; color: #ecd394; font: 400 0.8125rem/1.4 'Julius Sans One', 'Gill Sans', sans-serif; letter-spacing: 0.22em; text-transform: uppercase; } .ds-ecran::before { content: ''; width: 1.5rem; border-top: 1px dashed #8a6d2c; transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1); } .ds-ecran:hover::before, .ds-ecran:active::before { border-top-style: solid; } .ds-ecran[aria-pressed='true']::before { width: 3.375rem; border-top: 1px solid #cfa64a; } .ds-ecran:focus-visible { outline: 1px solid #ecd394; outline-offset: 6px; }"
+    },
+    {
+      "name": "Famille sur le fil vertical",
+      "kind": "nav",
+      "refersTo": "etiquette-famille",
+      "description": "Ancre de famille sur téléphone : centrée entre deux traits pleins de 1.75rem, sans état.",
+      "html": "<a class=\"ds-ancre\" href=\"#\">Desserts et boissons</a>",
+      "css": ".ds-ancre { display: flex; align-items: center; justify-content: center; gap: 0.875rem; min-height: 2.75rem; padding: 0 1.5rem; background: #0c3324; color: #ecd394; text-decoration: none; font: 400 0.8125rem/1.4 'Julius Sans One', 'Gill Sans', sans-serif; letter-spacing: 0.22em; text-transform: uppercase; } .ds-ancre::before, .ds-ancre::after { content: ''; width: 1.75rem; border-top: 1px solid #8a6d2c; } .ds-ancre:hover, .ds-ancre:active { color: #ecd394; } .ds-ancre:focus-visible { outline: 1px solid #ecd394; outline-offset: 6px; }"
+    },
+    {
+      "name": "Bandeau de famille",
+      "kind": "custom",
+      "refersTo": "bandeau-famille",
+      "description": "Titre de famille collant en haut de l'écran sur le fil vertical : capitales or sur bande noire.",
+      "html": "<h2 class=\"ds-bandeau\">Les amuse-bouches</h2>",
+      "css": ".ds-bandeau { margin: 0; padding: 1rem 1.5rem; background: #000; color: #cfa64a; text-align: center; font: 400 0.8125rem/1.4 'Julius Sans One', 'Gill Sans', sans-serif; letter-spacing: 0.22em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Cartel",
+      "kind": "card",
+      "refersTo": "texte-piece",
+      "description": "Nom en Bodoni italique et composition en romain. Sur la scène large il occupe le centre de la bande noire.",
+      "html": "<div class=\"ds-cartel\"><p class=\"ds-nom\">La Cuvée Minuit</p><p class=\"ds-composition\">Fromage frais aux figues, noix et orange, à tartiner sur crackers.</p></div>",
+      "css": ".ds-cartel { padding: 2rem 1.5rem; background: #000; text-align: center; } .ds-nom { margin: 0; color: #f4f0e2; font: italic 400 2rem/1.08 'Bodoni Moda Variable', 'Bodoni MT', Didot, serif; text-wrap: balance; } .ds-composition { max-width: 44ch; margin: 0.625rem auto 0; color: #c9cdb9; font: 400 1.0625rem/1.4 'Bodoni Moda Variable', 'Bodoni MT', Didot, serif; text-wrap: pretty; }"
+    },
+    {
+      "name": "Compte",
+      "kind": "custom",
+      "refersTo": "compte",
+      "description": "Rang de la pièce tenue sur le total, en bas à droite de la bande.",
+      "html": "<p class=\"ds-compte\">01 / 13</p>",
+      "css": ".ds-compte { margin: 0; padding: 1.5rem; background: #000; color: #ecd394; text-align: right; font: 400 1.25rem/1 'Bodoni Moda Variable', 'Bodoni MT', Didot, serif; font-variant-numeric: lining-nums tabular-nums; }"
+    },
+    {
+      "name": "Millésime, contour puis plein",
+      "kind": "custom",
+      "refersTo": "minuit",
+      "description": "Le millésime est en contour or sourd sur le parcours, puis en or plein sous le vœu dans la section de minuit.",
+      "html": "<div class=\"ds-parcours\"><span class=\"ds-contour\">2027</span></div><div class=\"ds-minuit\"><p class=\"ds-voeu\">Bonne année</p><p class=\"ds-plein\">2027</p></div>",
+      "css": ".ds-parcours { padding: 1.5rem; background: #0c3324; text-align: center; } .ds-contour { font: 400 7rem/0.9 'Bodoni Moda Variable', 'Bodoni MT', Didot, serif; font-variant-numeric: lining-nums; font-variation-settings: 'opsz' 16; color: transparent; -webkit-text-stroke: 1px #8a6d2c; } .ds-minuit { display: grid; justify-items: center; gap: 1.5rem; padding: 2.5rem 1.5rem; background: #000; text-align: center; } .ds-voeu { margin: 0; color: #f4f0e2; font: italic 400 2.25rem/1.05 'Bodoni Moda Variable', 'Bodoni MT', Didot, serif; } .ds-plein { margin: 0; color: #cfa64a; font: 400 7rem/0.85 'Bodoni Moda Variable', 'Bodoni MT', Didot, serif; font-variant-numeric: lining-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La vitrine du joaillier, à plat",
+    "overview": "Chaque bouchée est une pièce de joaillerie enfilée sur un seul fil d'or. Une seule pièce est tenue en avant à la fois. La vitrine est traduite à plat, à la demande de l'hôte : l'étagère est devenue un fil, la lumière est devenue une différence de taille. Il n'y a ni relief ni matière, seulement des aplats et des traits fins.\n\nLe fond est vert forêt. Le noir vient en second : une bande en bas de la scène large, les bandeaux de famille, les écrins vides et la section de minuit. L'or ne remplit jamais une surface, il trace des traits et colore des libellés. Le millésime est écrit en très grands chiffres didones, en simple contour le long du parcours, puis en or plein dans la section de clôture.\n\nLe système refuse la carte de menu festive noir et or avec ses photos encadrées et ses paillettes. Il refuse aussi tout effet de profondeur : pas d'ombre, pas de halo, pas de flou, pas de texture, pas de perspective.",
+    "keyCharacteristics": [
+      "Aplats uniquement, trois familles de couleur : vert forêt, noir, or.",
+      "Un fil d'or continu, vertical sur téléphone, horizontal sur grand écran.",
+      "Des écrins ronds : un anneau d'or, un intervalle vert, un disque.",
+      "L'état se lit dans la forme du trait, la pièce tenue se lit dans sa taille.",
+      "Bodoni Moda pour tout ce qui se lit, Julius Sans One pour les libellés courts en capitales.",
+      "Lisible sur un téléphone tenu en main et sur un écran regardé à trois mètres."
+    ],
+    "rules": [
+      {
+        "name": "The Trois Couleurs Rule",
+        "body": "Vert forêt en dominante, or pour les accents, noir en secondaire. Ce choix vient de l'hôte et ne se discute pas. Aucune autre teinte n'entre dans l'interface, les ivoires ne servent qu'au texte.",
+        "section": "colors"
+      },
+      {
+        "name": "The Or en Trait Rule",
+        "body": "L'or dessine des traits et colore des libellés. Il ne remplit aucune surface. La seule forme pleine en or est le millésime de la section de minuit.",
+        "section": "colors"
+      },
+      {
+        "name": "The Or Sourd Muet Rule",
+        "body": "L'or sourd fait environ 2,8:1 sur le vert forêt. Il sert aux traits et aux contours décoratifs, jamais à un mot qu'il faut lire.",
+        "section": "colors"
+      },
+      {
+        "name": "The Capitales Gravées Rule",
+        "body": "Les capitales espacées de Julius Sans One sont réservées aux libellés courts. Tout ce qui se lit comme une phrase est en Bodoni romain, et les noms des pièces en Bodoni italique.",
+        "section": "typography"
+      },
+      {
+        "name": "The Millésime Rule",
+        "body": "Le millésime est en contour tout le long du parcours. Il ne devient or plein que dans la section de minuit, et c'est ce passage qui marque la fin.",
+        "section": "typography"
+      },
+      {
+        "name": "The Aplat Rule",
+        "body": "Aucun dégradé utilisé comme modelé, aucune ombre, aucun halo, aucun flou, aucune texture, aucune perspective, aucun effet 3D, aucun skeuomorphisme. Cette règle vient de l'hôte.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Taille Seule Rule",
+        "body": "La pièce tenue se distingue par sa taille et rien d'autre. Sur la scène large, l'écrin perd jusqu'à 62 % de son diamètre en s'éloignant du centre. Sur le fil vertical, il passe de 0.8 à 1 quand il traverse le milieu de l'écran. Aucune pièce n'est voilée ni atténuée.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do garder les trois couleurs de l'hôte : `--foret` en fond, `--noir` en second, les ors en trait et en libellé.",
+      "Do dire l'état par la forme du trait : court et pointillé au repos, long et plein en cours.",
+      "Do distinguer la pièce tenue par sa taille seule.",
+      "Do tracer tous les traits à l'épaisseur `--trait`.",
+      "Do écrire les libellés courts en Julius Sans One capitales (0.22em d'espacement) et tout le reste en Bodoni Moda.",
+      "Do laisser le millésime en contour sur le parcours et le passer en or plein dans la section de minuit seulement.",
+      "Do montrer un écrin vide (disque noir, liseré intérieur or sourd) quand une pièce n'a pas de photo.",
+      "Do appliquer la scène large à `(min-width: 60rem) and (min-aspect-ratio: 4/3)` et le fil vertical partout ailleurs.",
+      "Do dimensionner la scène large en `svh` et `vw` pour qu'elle se lise à trois mètres."
+    ],
+    "donts": [
+      "Don't utiliser d'effet 3D ni de skeuomorphisme : pas d'ombre, de halo, de flou, de texture, de perspective, ni de dégradé utilisé comme modelé.",
+      "Don't signaler un état par un changement de couleur du texte.",
+      "Don't baisser l'opacité des pièces voisines pour faire ressortir la pièce tenue.",
+      "Don't composer une phrase en capitales espacées.",
+      "Don't écrire un mot en `--or-sourd`.",
+      "Don't remplir une surface en or, hors le millésime de minuit.",
+      "Don't arrondir les angles d'une bande ou d'un bloc : seuls les écrins sont ronds.",
+      "Don't mettre un chiffre, une initiale ou un pictogramme dans un écrin vide.",
+      "Don't ajouter une graisse : tout est à 400.",
+      "Don't revenir à la carte festive noir et or, avec photos encadrées et paillettes."
+    ]
+  }
+}
